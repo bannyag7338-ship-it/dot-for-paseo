@@ -1,0 +1,12 @@
+{
+  "id": "dot-for-paseo",
+  "name": "Dot for Paseo",
+  "description": "Adds the Dot chat provider (dot-for-paseo) that runs the dot_bridge ACP adapter from your own Python environment.",
+  "requirements": { "paseo": ">=0.21.5" },
+  "translations": {
+    "ko": {
+      "name": "닷 (Dot for Paseo)",
+      "description": "내 파이썬 환경의 dot_bridge ACP 어댑터를 실행하는 닷 채팅 제공자(dot-for-paseo)를 추가합니다."
+    }
+  }
+}

@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Dot for Paseo</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#fbfaf8;--tint:#e9eefa;--surface:#fff;--text:#17191f;--muted:#5a6172;
+  --line:#d8dce5;--soft:#eceef4;--accent:#2a52c9;--accent-strong:#1e3f9e;--on-accent:#fff;
+  --tint2:#e9edfb;--ok:#1b6f4d;--ok-bg:#e3f2ea;--bad:#a12f2f;--bad-bg:#f8e7e7;--warn:#7a5410;
+  --header:rgba(251,250,248,.92);--radius:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#111318;--tint:#1a2340;--surface:#171a21;--text:#e8eaf0;--muted:#a6acbc;
+    --line:#2b303e;--soft:#222633;--accent:#93adff;--accent-strong:#b3c4ff;--on-accent:#0e1118;
+    --tint2:#1e263d;--ok:#8bdab4;--ok-bg:#16281f;--bad:#f2a8a8;--bad-bg:#2a1919;--warn:#f0cf8a;
+    --header:rgba(17,19,24,.92);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--text);
+  background:radial-gradient(60rem 24rem at 10% -10%,var(--tint),transparent 60%),var(--bg);
+  font:400 1rem/1.55 system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  overflow-wrap:anywhere;word-break:keep-all}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:var(--header);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.hrow{max-width:1000px;margin:0 auto;padding:12px clamp(14px,4vw,24px) 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.mark{flex:none;width:26px;height:26px}
+h1{margin:0;font-size:1.2rem;letter-spacing:-.01em}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--accent);border-radius:999px;background:var(--tint2);color:var(--accent-strong);font-size:.78rem;font-weight:600;line-height:1.4;max-width:100%}
+.badge i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.lang{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}
+.lang button{min-height:32px;padding:4px 10px;border:0;background:none;color:var(--muted);font-size:.8rem;font-weight:600}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.tabs{max-width:1000px;margin:0 auto;display:flex;gap:2px;padding:6px clamp(14px,4vw,24px) 0}
+.tab{padding:8px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:600;min-height:40px}
+.tab[aria-selected="true"]{color:var(--accent-strong);border-bottom-color:var(--accent)}
+.panel{max-width:1000px;margin:0 auto;padding:0 clamp(14px,4vw,24px) 28px}
+.steps{display:flex;gap:4px;padding:14px 0 10px}
+.step{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.step[aria-current="true"]{border-color:var(--accent);background:var(--accent);color:var(--on-accent);font-weight:700}
+.step[disabled]{opacity:.45;cursor:not-allowed}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px)}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px}
+.cap{margin:0;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+h2{margin:0;font-size:clamp(1.1rem,1rem + .4vw,1.3rem);letter-spacing:-.01em}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.lbl{font-size:.86rem;color:var(--muted);font-weight:600}
+select{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);max-width:100%;width:100%}
+.check{display:flex;align-items:flex-start;gap:9px;padding:8px 0;font-size:.94rem;line-height:1.5;cursor:pointer}
+.check input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:.95rem}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.small{min-height:36px;padding:5px 10px;font-size:.84rem}
+#btn-copy{min-height:44px;padding:8px 12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn[disabled]:hover{border-color:var(--line)}
+/* 작은 버튼은 보이는 상자와 가로 폭을 그대로 두고, 위아래 여백으로 누를 수 있는 높이만 44px로 넓힌다. */
+.btn.small,.seg2 button{position:relative;isolation:isolate}
+.btn.small::after,.seg2 button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--soft)}
+.res{margin:12px 0 0;padding:0;font-size:.92rem;line-height:1.6;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:.76rem;font-weight:600;white-space:nowrap}
+.chip.example{color:var(--accent-strong);background:var(--tint2);border-color:var(--accent)}
+.chip.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}
+.chip.bad{color:var(--bad);background:var(--bad-bg);border-color:var(--bad)}
+.chip.unknown{color:var(--muted);border-style:dashed;background:none}
+.fine{margin:10px 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}
+details{margin-top:12px;font-size:.86rem;color:var(--muted)}
+details summary{cursor:pointer;font-weight:600;color:var(--text)}
+details p{margin:6px 0 0;line-height:1.55}
+.seg{display:flex;flex-direction:column;gap:6px}
+.cover{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer}
+.cover:has(input:checked){border-color:var(--accent);background:var(--tint2)}
+.cover input{flex:none;margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent)}
+.cover span{min-width:0}
+.q{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);font-weight:600}
+.q b{font-weight:600;min-width:0;user-select:text}
+.preview{margin:12px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:var(--radius);background:var(--bg)}
+.preview p{margin:0 0 6px;font-size:.84rem;color:var(--muted);font-weight:600}
+.preview ul{margin:0;padding-left:18px;font-size:.88rem;line-height:1.6}
+.preview .fine{margin:6px 0 0}
+.seg2{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.seg2 button{flex:1 1 auto;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:.88rem;font-weight:600}
+.seg2 button[aria-pressed="true"]{border-color:var(--accent);background:var(--tint2);color:var(--accent-strong)}
+.acct{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--soft)}
+.acct li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--soft)}
+.acct .name{font-weight:600;font-size:.94rem;min-width:0}
+.acct .acts{display:flex;gap:6px;justify-content:flex-end}
+.acct-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+dialog{border:1px solid var(--line);border-radius:14px;padding:0;width:min(440px,calc(100vw - 28px));background:var(--surface);color:var(--text);box-shadow:0 18px 48px rgba(10,15,30,.3)}
+dialog::backdrop{background:rgba(10,13,20,.45)}
+.dlg{padding:20px clamp(14px,4vw,20px)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dlg h3{margin:0;font-size:1.05rem}
+.dlg .ex{display:block;margin:6px 0 10px;color:var(--accent-strong);font-size:.82rem;font-weight:600}
+.dlg p{margin:0 0 10px;color:var(--muted);font-size:.9rem;line-height:1.55}
+.dlg .check{margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+.err{margin:8px 0 0;color:var(--bad);font-size:.84rem;min-height:1.1em}
+.dlg-foot{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:620px){
+  .acct li{grid-template-columns:minmax(0,1fr) auto}
+  .acct .acts{grid-column:1/-1;justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+        <circle cx="13" cy="13" r="11.5" fill="none" stroke="var(--accent)" stroke-width="1.3" opacity=".5"/>
+        <circle cx="13" cy="13" r="6.5" fill="none" stroke="var(--accent)" stroke-width="1.3" opacity=".7"/>
+        <circle cx="13" cy="13" r="2.6" fill="var(--accent)"/>
+        <circle cx="19.6" cy="6.4" r="1.3" fill="var(--accent)" opacity=".65"/>
+      </svg>
+      <h1>Dot for Paseo</h1>
+    </div>
+    <div class="hright">
+      <span class="badge"><i aria-hidden="true"></i><span id="badge-text"></span></span>
+      <div class="lang" id="lang" role="group">
+        <button type="button" data-lang="ko" data-scope="header"></button>
+        <button type="button" data-lang="en" data-scope="header"></button>
+      </div>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" type="button" id="tab-install" role="tab" aria-selected="true" aria-controls="panel-install"></button>
+    <button class="tab" type="button" id="tab-account" role="tab" aria-selected="false" aria-controls="panel-account"></button>
+  </div>
+</header>
+
+<main>
+  <section class="panel" id="panel-install" role="tabpanel" aria-labelledby="tab-install">
+    <nav class="steps" id="steps"></nav>
+    <div class="card">
+      <div class="card-head">
+        <h2 id="step-title" tabindex="-1"></h2>
+        <p class="cap" id="step-cap">1 / 5</p>
+      </div>
+      <div id="step-body"></div>
+      <div class="foot">
+        <button type="button" class="btn" id="btn-prev"></button>
+        <button type="button" class="btn primary" id="btn-next"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-account" role="tabpanel" aria-labelledby="tab-account" hidden>
+    <div class="card">
+      <div class="acct-head">
+        <h2 id="acct-title"></h2>
+        <span class="chip example" id="acct-example"></span>
+      </div>
+      <ul class="acct" id="acct-list"></ul>
+      <p class="fine" id="acct-note"></p>
+      <div class="foot">
+        <button type="button" class="btn danger" id="btn-reset"></button>
+        <button type="button" class="btn" id="btn-refresh"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title" aria-describedby="dlg-text">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h3 id="dlg-title"></h3>
+      <div class="lang" id="dlg-lang" role="group">
+        <button type="button" data-lang="ko" data-scope="dialog"></button>
+        <button type="button" data-lang="en" data-scope="dialog"></button>
+      </div>
+    </div>
+    <span class="ex" id="dlg-ex"></span>
+    <p id="dlg-text"></p>
+    <label class="check" id="dlg-check-wrap"><input type="checkbox" id="dlg-check"><span id="dlg-check-text"></span></label>
+    <p class="err" id="dlg-err" aria-live="polite"></p>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="dlg-cancel"></button>
+      <button type="button" class="btn danger" id="dlg-ok"></button>
+    </div>
+  </div>
+</dialog>
+
+<p class="sr" role="status" aria-live="polite" id="live"></p>
+
+<script>
+(function () {
+  'use strict';
+
+  /* I18N_START */
+  var I18N = {
+    ko: {
+      title: 'Dot for Paseo: 설치 안내',
+      badge: '오프라인 미리보기: 설정 변경이나 전송 없음',
+      tabInstall: '설치 안내',
+      tabAccount: '계정 관리',
+      stepsAria: '설치 단계',
+      stepAria: '{n}단계: {title}',
+      prev: '이전',
+      next: '다음',
+      step1: '파세오 점검',
+      step2: '브릿지 연결',
+      step3: '지침과 승인 범위',
+      step4: '등록 미리보기',
+      step5: '채팅 예시',
+      s1label: '예시 상태',
+      s1ok: '정상',
+      s1missing: '실행 파일 없음',
+      s1config: '설정 오류',
+      s1dup: '이미 등록됨',
+      s1run: '점검하기',
+      s1okMsg: '예시에서 확인한 것은 실행 파일과 설정 문법뿐입니다. 데몬과 구독 상태는 미확인입니다.',
+      s1missingMsg: '실행 파일을 찾지 못했습니다. 파세오 설치 위치를 확인한 뒤 다시 점검하세요.',
+      s1configMsg: '설정을 해석하지 못했습니다. 마지막 정상 백업과 대조한 뒤 다시 점검하세요.',
+      s1dupMsg: '같은 이름의 제공자가 있어 덮어쓰지 않았습니다. 계정 관리에서 예시 상태를 확인하세요.',
+      chipExample: '예시',
+      s2connected: '이 계정 연결을 확인했습니다',
+      s2consent: '이 계정 소유자로서 인증에 동의했습니다',
+      s2sub: '구독',
+      s2subNew: '아직 없음. 하나 등록',
+      s2subExisting: '이미 있음. 다시 등록 안 함',
+      s2subOkNew: '구독 등록을 확인했습니다',
+      s2subOkExisting: '기존 구독이 하나뿐인지 확인했습니다',
+      s2note: '구독은 계정당 하나만 둡니다. 이미 있으면 다시 등록하지 않습니다.',
+      s3readonlyBold: '읽기 전용',
+      s3readonlyText: '채팅, 공개 조사, 정적 검토',
+      s3implBold: '구현 및 시험',
+      s3implText: '자체 임시 환경에서만',
+      s3note: '여기서 선택해도 권한은 바뀌지 않습니다. 개발을 허용하려면 계정 소유자가 ChatGPT에서 닷에게 승인문을 직접 붙여 넣어야 합니다.',
+      s3summary: '두 범위의 차이',
+      s3body: '읽기 전용은 질문에 답하고 공개 웹을 조사하거나 붙인 코드를 실행 없이 검토하는 범위입니다. 구현과 시험은 자체 임시 환경에서 승인된 입력만 사용하며 PC나 저장소, GitHub에는 쓰지 않습니다.',
+      s4backup: '파세오 설정에서 Enable plugins를 켰습니다',
+      s4only: 'Dot for Paseo 플러그인을 선택했습니다',
+      s4auto: '보내기 전에 확인하려고 confirm을 켰습니다',
+      s4name: '제공자는 dot-for-paseo입니다. 기본은 바로 전송입니다.',
+      s4preview: '변경 미리보기',
+      s4result: '새 채팅에서 전송 전에 확인하는 예시입니다. 실제 설정은 바뀌지 않습니다.',
+      s5question: '17+25는? 숫자만 답해.',
+      s5copy: '복사',
+      s5copyOk: '복사했습니다.',
+      s5copyFail: '자동으로 복사하지 못했습니다. 위 질문을 직접 선택해 복사하세요.',
+      s5group: '전송 선택 예시',
+      s5local: '로컬 확인만',
+      s5send: '이번만 닷에 전송',
+      s5reject: '거절',
+      s5chipNoSend: '전송 안 함',
+
+      s5rSend: '42',
+
+      s5pTitle: '전송할 내용',
+      s5pQ: '이 질문',
+      s5pGuide: '기본 채팅 지침',
+      s5pHistory: '이 채팅에서 마지막으로 답을 받은 질문과 답변. 길면 둘 다 빠집니다.',
+      s5pNote: '구현 및 시험에 따로 동의해도 일반 채팅은 코드를 실행하지 않습니다.',
+      s5note: '이 예시로 연결 상태를 확인할 수는 없습니다.',
+      aTitle: '계정 관리',
+      aExample: '예시',
+      aConn: '연결',
+      aSub: '구독',
+      aPerm: '권한',
+      aResp: '응답',
+      aConnCheck: '연결 확인 (예시)',
+      aSubCheck: '구독 확인 (예시)',
+      aPermCheck: '권한 확인 (예시)',
+      aRespCheck: '응답 확인 (예시)',
+      aUnknown: '미확인',
+      aExampleState: '예시 확인',
+      aNone: '해제 예시',
+      aReconnect: '다시 연결 (예시)',
+      aDisconnect: '연결 해제 (예시)',
+      aNote: '공유 큐는 계정을 분리하지 않습니다. 이 화면은 계정 하나만 다룹니다.',
+      aReset: '예시 되돌리기',
+      aRefresh: '상태 다시 확인',
+      dlgEx: '예시 화면. 실제 연결, 전송, 승인은 바뀌지 않습니다',
+      dlgDcTitle: '연결 해제',
+      dlgDcText: '실제로 연결을 해제하기 전에 대기하거나 진행 중인 작업이 없는지 확인하세요. 해제해도 진행 중인 작업은 자동으로 취소되지 않습니다. 이 예시에서는 연결을 해제로 표시하고 연결 단계부터 예시 상태를 초기화합니다.',
+      dlgResetTitle: '예시 되돌리기',
+      dlgResetText: '이 화면의 예시 기록과 설치 단계를 처음 상태로 되돌립니다.',
+      dlgCheck: '대기, 진행 중인 작업이 없음을 확인했습니다',
+      dlgCancel: '취소',
+      dlgDcOk: '해제',
+      dlgResetOk: '되돌리기',
+      dlgErr: '확인란을 먼저 선택하세요.',
+      langGroup: '언어',
+      langKo: '한국어',
+      langEn: 'English',
+      liveCheckOk: '점검 예시 결과: 확인',
+      liveCheckBad: '점검 예시 결과: {name}',
+
+      liveDcDone: '연결 해제를 예시로 표시했습니다. 실제 연결은 그대로입니다.',
+      liveResetDone: '예시를 처음 상태로 되돌렸습니다.',
+      liveMarked: '예시로 상태를 표시했습니다. 실제 확인은 아닙니다.',
+      liveAllMarked: '모든 항목을 예시로 표시했습니다.',
+      liveLangKo: '언어를 한국어로 바꿨습니다.',
+      liveLangEn: '언어를 영어로 바꿨습니다.'
+    },
+    en: {
+      title: 'Dot for Paseo: setup guide',
+      badge: 'Offline preview: no changes or messages sent',
+      tabInstall: 'Setup guide',
+      tabAccount: 'Account',
+      stepsAria: 'Setup steps',
+      stepAria: 'Step {n}: {title}',
+      prev: 'Back',
+      next: 'Next',
+      step1: 'Check Paseo',
+      step2: 'Bridge connection',
+      step3: 'Guidance and scope',
+      step4: 'Registration preview',
+      step5: 'Chat example',
+      s1label: 'Example state',
+      s1ok: 'Healthy',
+      s1missing: 'Executable not found',
+      s1config: 'Invalid config',
+      s1dup: 'Already registered',
+      s1run: 'Run check',
+      s1okMsg: 'In this example, only the executable and config syntax pass the check. The daemon and subscription are unconfirmed.',
+      s1missingMsg: 'The executable was not found. Check where Paseo is installed, then run the check again.',
+      s1configMsg: 'The config could not be read. Compare it with your last good backup, then run the check again.',
+      s1dupMsg: 'A provider with this name already exists. Nothing was overwritten. See Account for the example status.',
+      chipExample: 'Example',
+      s2connected: 'I confirmed this account is connected',
+      s2consent: 'As the owner of this account, I agree to sign in',
+      s2sub: 'Subscription',
+      s2subNew: 'None yet. Register one',
+      s2subExisting: 'Already set. Do not register again',
+      s2subOkNew: 'I confirmed the subscription was registered',
+      s2subOkExisting: 'I confirmed there is only one existing subscription',
+      s2note: 'One subscription per account. If one already exists, do not add another.',
+      s3readonlyBold: 'Read-only',
+      s3readonlyText: 'chat, public research, static review',
+      s3implBold: 'Implementation and tests',
+      s3implText: 'in its own scratch environment',
+      s3note: 'This choice grants no permissions. To allow development, the account owner must paste the approval text into their chat with Dot in ChatGPT.',
+      s3summary: 'What differs',
+      s3body: 'Read-only covers answering questions, researching public information, and reviewing pasted code without running it. Implementation and tests use only approved inputs in a dedicated temporary environment. They do not write to your PC, repositories, or GitHub.',
+      s4backup: 'I turned on Enable plugins in Paseo settings',
+      s4only: 'I selected the Dot for Paseo plugin',
+      s4auto: 'I turned on confirm to review each send',
+      s4name: 'The provider is dot-for-paseo. By default, it sends immediately.',
+      s4preview: 'Preview changes',
+      s4result: 'This example shows a new chat with confirmation on. Your actual settings stay the same.',
+      s5question: '17 + 25? Answer with just the number.',
+      s5copy: 'Copy',
+      s5copyOk: 'Copied.',
+      s5copyFail: 'Could not copy automatically. Select the question above and copy it manually.',
+      s5group: 'Send choice example',
+      s5local: 'Check locally',
+      s5send: 'Send to Dot this once',
+      s5reject: 'Do not send',
+      s5chipNoSend: 'Not sent',
+      s5rSend: '42',
+
+      s5pTitle: 'What can be sent',
+      s5pQ: 'This question',
+      s5pGuide: 'Default chat instructions',
+      s5pHistory: 'The last question and answer in this chat. Both are omitted if the pair is too long.',
+      s5pNote: 'Separate consent for implementation and tests does not let ordinary chat run code.',
+      s5note: 'The example does not verify your connection.',
+      aTitle: 'Account',
+      aExample: 'Example',
+      aConn: 'Connection',
+      aSub: 'Subscription',
+      aPerm: 'Permission',
+      aResp: 'Response',
+      aConnCheck: 'Check connection (example)',
+      aSubCheck: 'Check subscription (example)',
+      aPermCheck: 'Check permission (example)',
+      aRespCheck: 'Check response (example)',
+      aUnknown: 'Unconfirmed',
+      aExampleState: 'Example confirmed',
+      aNone: 'Disconnected (example)',
+      aReconnect: 'Reconnect (example)',
+      aDisconnect: 'Disconnect (example)',
+      aNote: 'The shared queue does not separate accounts. This screen covers one account.',
+      aReset: 'Reset example',
+      aRefresh: 'Check states again',
+      dlgEx: 'Example screen. Nothing here changes a real connection, send, or approval',
+      dlgDcTitle: 'Disconnect',
+      dlgDcText: 'Before disconnecting for real, check for pending or running work. Disconnecting does not automatically cancel running work. This preview marks the connection as disconnected and resets the example state from the connection step onward.',
+      dlgResetTitle: 'Reset example',
+      dlgResetText: 'Clears the example record on this screen and returns setup to the start.',
+      dlgCheck: 'I confirmed no task is waiting or running',
+      dlgCancel: 'Cancel',
+      dlgDcOk: 'Disconnect',
+      dlgResetOk: 'Reset',
+      dlgErr: 'Check the box first.',
+      langGroup: 'Language',
+      langKo: '한국어',
+      langEn: 'English',
+      liveCheckOk: 'Example check result: confirmed',
+      liveCheckBad: 'Example check result: {name}',
+
+      liveDcDone: 'Disconnect marked as an example. Your real connection is unchanged.',
+      liveResetDone: 'Example reset to the start.',
+      liveMarked: 'Marked as an example. This is not a real check.',
+      liveAllMarked: 'All items marked as examples.',
+      liveLangKo: 'Language changed to Korean.',
+      liveLangEn: 'Language changed to English.'
+    }
+  };
+  /* I18N_END */
+
+  var LANG = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
+  var TITLES = ['step1', 'step2', 'step3', 'step4', 'step5'];
+  var CASES = {
+    ok: { label: 's1ok', msg: 's1okMsg', bad: false },
+    missing: { label: 's1missing', msg: 's1missingMsg', bad: true },
+    config: { label: 's1config', msg: 's1configMsg', bad: true },
+    dup: { label: 's1dup', msg: 's1dupMsg', bad: true }
+  };
+
+  function t(key, vars) {
+    var dict = I18N[LANG] || I18N.en;
+    var text = dict[key];
+    if (text == null) text = I18N.en[key];
+    if (text == null) return key;
+    if (vars) {
+      Object.keys(vars).forEach(function (name) {
+        text = text.split('{' + name + '}').join(String(vars[name]));
+      });
+    }
+    return text;
+  }
+
+  function base() {
+    return {
+      checkCase: 'ok',
+      checkResult: null,
+      connected: false,
+      consent: false,
+      subMode: 'new',
+      subscribed: false,
+      guidance: 'readonly',
+      reg: { backup: false, only: false, auto: false, previewed: false },
+      chat: null,
+      copyNote: null,
+      detailsOpen: false,
+      account: { connection: 'unknown', subscription: 'unknown', permission: 'unknown', response: 'unknown' },
+      dlgKind: null,
+      dlgError: null
+    };
+  }
+
+  var state = base();
+  var view = { tab: 'install', step: 1 };
+  var copyTicket = 0;
+  var liveMsg = { key: null, vars: null };
+
+  var el = {
+    tabs: [document.getElementById('tab-install'), document.getElementById('tab-account')],
+    panels: [document.getElementById('panel-install'), document.getElementById('panel-account')],
+    steps: document.getElementById('steps'),
+    title: document.getElementById('step-title'),
+    cap: document.getElementById('step-cap'),
+    body: document.getElementById('step-body'),
+    prev: document.getElementById('btn-prev'),
+    next: document.getElementById('btn-next'),
+    badge: document.getElementById('badge-text'),
+    tabsBox: document.getElementById('tabs'),
+    langBox: document.getElementById('lang'),
+    dlgLang: document.getElementById('dlg-lang'),
+    acct: document.getElementById('acct-list'),
+    acctTitle: document.getElementById('acct-title'),
+    acctExample: document.getElementById('acct-example'),
+    acctNote: document.getElementById('acct-note'),
+    reset: document.getElementById('btn-reset'),
+    refresh: document.getElementById('btn-refresh'),
+    dlg: document.getElementById('dlg'),
+    dlgTitle: document.getElementById('dlg-title'),
+    dlgEx: document.getElementById('dlg-ex'),
+    dlgText: document.getElementById('dlg-text'),
+    dlgCheckText: document.getElementById('dlg-check-text'),
+    dlgErr: document.getElementById('dlg-err'),
+    dlgCancel: document.getElementById('dlg-cancel'),
+    dlgOk: document.getElementById('dlg-ok'),
+    live: document.getElementById('live')
+  };
+
+  function q(id) { return document.getElementById(id); }
+
+  function clearLive() {
+    liveMsg = { key: null, vars: null };
+    el.live.textContent = '';
+  }
+
+  function setLive(key, vars) {
+    liveMsg = { key: key, vars: vars || null };
+    el.live.textContent = t(key, vars);
+  }
+
+  function canAdvance(step) {
+    if (step === 1) return state.checkResult === 'ok';
+    if (step === 2) return state.connected && state.consent && state.subscribed;
+    if (step === 3) return Boolean(state.guidance);
+    if (step === 4) return state.reg.previewed;
+    return false;
+  }
+
+  function reachable(step) {
+    for (var i = 1; i < step; i += 1) if (!canAdvance(i)) return false;
+    return true;
+  }
+
+  // 상위 단계가 바뀌면 하위 확인과 표시를 초기화한다.
+  function resetFrom(step) {
+    copyTicket += 1;
+    if (step <= 1) {
+      state.connected = false;
+      state.consent = false;
+      state.subMode = 'new';
+      state.subscribed = false;
+    }
+    if (step <= 2) {
+      state.guidance = 'readonly';
+      state.reg = { backup: false, only: false, auto: false, previewed: false };
+      state.chat = null;
+      state.copyNote = null;
+      state.account.permission = 'unknown';
+      state.account.response = 'unknown';
+    }
+    if (step <= 3) {
+      state.reg = { backup: false, only: false, auto: false, previewed: false };
+      state.chat = null;
+      state.copyNote = null;
+      state.account.response = 'unknown';
+    }
+    if (step <= 4) {
+      state.chat = null;
+      state.copyNote = null;
+      state.account.response = 'unknown';
+    }
+  }
+
+  function renderLangButtons() {
+    [el.langBox, el.dlgLang].forEach(function (box) {
+      if (!box) return;
+      box.setAttribute('aria-label', t('langGroup'));
+      Array.prototype.forEach.call(box.querySelectorAll('[data-lang]'), function (btn) {
+        var lang = btn.dataset.lang;
+        btn.textContent = lang === 'ko' ? t('langKo') : t('langEn');
+        btn.setAttribute('aria-pressed', lang === LANG ? 'true' : 'false');
+        btn.setAttribute('lang', lang);
+      });
+    });
+  }
+
+  function renderStatic() {
+    document.documentElement.lang = LANG;
+    document.title = t('title');
+    el.badge.textContent = t('badge');
+    el.tabs[0].textContent = t('tabInstall');
+    el.tabs[1].textContent = t('tabAccount');
+    el.prev.textContent = t('prev');
+    el.next.textContent = t('next');
+    el.acctTitle.textContent = t('aTitle');
+    el.acctExample.textContent = t('aExample');
+    el.acctNote.textContent = t('aNote');
+    el.reset.textContent = t('aReset');
+    el.refresh.textContent = t('aRefresh');
+    el.steps.setAttribute('aria-label', t('stepsAria'));
+    renderLangButtons();
+    if (liveMsg.key) el.live.textContent = t(liveMsg.key, liveMsg.vars);
+  }
+
+  function stepsHtml() {
+    return TITLES.map(function (key, i) {
+      var n = i + 1;
+      var title = t(key);
+      return '<button type="button" class="step" data-step="' + n + '" aria-label="' +
+        t('stepAria', { n: n, title: title }) + '"' +
+        (n === view.step ? ' aria-current="true"' : '') +
+        (reachable(n) ? '' : ' disabled') + '>' + n + '</button>';
+    }).join('');
+  }
+
+  function renderStep1() {
+    var opts = Object.keys(CASES).map(function (key) {
+      return '<option value="' + key + '"' + (state.checkCase === key ? ' selected' : '') + '>' +
+        t(CASES[key].label) + '</option>';
+    }).join('');
+    var out = '';
+    if (state.checkResult) {
+      var item = CASES[state.checkResult];
+      out = '<p class="res"><span class="chip ' + (item.bad ? 'bad' : 'ok') + '">' + t('chipExample') + '</span>' +
+        t(item.msg) + '</p>';
+    }
+    return '<div class="field"><label class="lbl" for="check-case">' + t('s1label') + '</label>' +
+      '<select id="check-case">' + opts + '</select></div>' +
+      '<button type="button" class="btn primary" id="btn-check">' + t('s1run') + '</button>' +
+      '<div aria-live="polite">' + out + '</div>';
+  }
+
+  function renderStep2() {
+    return '<label class="check"><input type="checkbox" id="b2-connected"' + (state.connected ? ' checked' : '') +
+      '><span>' + t('s2connected') + '</span></label>' +
+      '<label class="check"><input type="checkbox" id="b2-consent"' + (state.consent ? ' checked' : '') +
+      '><span>' + t('s2consent') + '</span></label>' +
+      '<div class="field" style="margin-top:10px"><label class="lbl" for="b2-sub">' + t('s2sub') + '</label>' +
+      '<select id="b2-sub"><option value="new"' + (state.subMode === 'new' ? ' selected' : '') + '>' + t('s2subNew') + '</option>' +
+      '<option value="existing"' + (state.subMode === 'existing' ? ' selected' : '') + '>' + t('s2subExisting') + '</option></select></div>' +
+      '<label class="check"><input type="checkbox" id="b2-subscribed"' + (state.subscribed ? ' checked' : '') + '><span>' +
+      (state.subMode === 'existing' ? t('s2subOkExisting') : t('s2subOkNew')) + '</span></label>' +
+      '<p class="fine">' + t('s2note') + '</p>';
+  }
+
+  function renderStep3() {
+    return '<div class="seg">' +
+      '<label class="cover"><input type="radio" name="g" value="readonly" id="g-readonly"' + (state.guidance === 'readonly' ? ' checked' : '') +
+      '><span><b>' + t('s3readonlyBold') + '</b> ' + t('s3readonlyText') + '</span></label>' +
+      '<label class="cover"><input type="radio" name="g" value="impl" id="g-impl"' + (state.guidance === 'impl' ? ' checked' : '') +
+      '><span><b>' + t('s3implBold') + '</b> ' + t('s3implText') + '</span></label>' +
+      '</div>' +
+      '<p class="fine">' + t('s3note') + '</p>' +
+      '<details' + (state.detailsOpen ? ' open' : '') + '><summary id="diff-summary">' + t('s3summary') + '</summary><p>' + t('s3body') + '</p></details>';
+  }
+
+  function renderStep4() {
+    var after = state.reg.previewed
+      ? '<p class="res"><span class="chip example">' + t('chipExample') + '</span>' + t('s4result') + '</p>'
+      : '';
+    return '<label class="check"><input type="checkbox" id="r-backup"' + (state.reg.backup ? ' checked' : '') +
+      '><span>' + t('s4backup') + '</span></label>' +
+      '<label class="check"><input type="checkbox" id="r-only"' + (state.reg.only ? ' checked' : '') +
+      '><span>' + t('s4only') + '</span></label>' +
+      '<label class="check"><input type="checkbox" id="r-auto"' + (state.reg.auto ? ' checked' : '') +
+      '><span>' + t('s4auto') + '</span></label>' +
+      '<p class="fine">' + t('s4name') + '</p>' +
+      '<button type="button" class="btn primary" id="btn-preview" style="margin-top:8px"' + (state.reg.backup && state.reg.only && state.reg.auto ? '' : ' disabled') + '>' + t('s4preview') + '</button>' +
+      '<div aria-live="polite">' + after + '</div>';
+  }
+
+  function renderStep5() {
+    var out = '';
+    if (state.chat === 'local' || state.chat === 'reject') out = '<p class="res"><span class="chip bad">' + t('s5chipNoSend') + '</span></p>';
+    else if (state.chat === 'send') out = '<p class="res"><span class="chip example">' + t('chipExample') + '</span>' + t('s5rSend') + '</p>';
+    var note = '';
+    if (state.copyNote === 'ok') note = t('s5copyOk');
+    else if (state.copyNote === 'fail') note = t('s5copyFail');
+    return '<div class="preview"><p>' + t('s5pTitle') + '</p><ul>' +
+      '<li>' + t('s5pQ') + '</li><li>' + t('s5pGuide') + '</li><li>' + t('s5pHistory') + '</li></ul>' +
+      '<p class="fine">' + t('s5pNote') + '</p></div>' +
+      '<div class="q"><b id="q-text">' + t('s5question') + '</b>' +
+      '<button type="button" class="btn small" id="btn-copy">' + t('s5copy') + '</button></div>' +
+      '<p class="fine" id="copy-note" aria-live="polite">' + note + '</p>' +
+      '<div class="seg2" id="chat-group" role="group">' +
+      '<button type="button" id="chat-local" data-chat="local" aria-pressed="' + (state.chat === 'local' ? 'true' : 'false') + '">' + t('s5local') + '</button>' +
+      '<button type="button" id="chat-send" data-chat="send" aria-pressed="' + (state.chat === 'send' ? 'true' : 'false') + '">' + t('s5send') + '</button>' +
+      '<button type="button" id="chat-reject" data-chat="reject" aria-pressed="' + (state.chat === 'reject' ? 'true' : 'false') + '">' + t('s5reject') + '</button>' +
+      '</div><p class="fine">' + t('s5note') + '</p><div aria-live="polite">' + out + '</div>';
+  }
+
+  var RENDER = { 1: renderStep1, 2: renderStep2, 3: renderStep3, 4: renderStep4, 5: renderStep5 };
+
+  function renderStep() {
+    el.title.textContent = t(TITLES[view.step - 1]);
+    el.cap.textContent = view.step + ' / 5';
+    el.body.innerHTML = RENDER[view.step]();
+    var group = q('chat-group');
+    if (group) group.setAttribute('aria-label', t('s5group'));
+    el.prev.disabled = view.step === 1;
+    el.prev.style.visibility = view.step === 1 ? 'hidden' : 'visible';
+    el.next.disabled = view.step === 5 || !canAdvance(view.step);
+    el.next.style.visibility = view.step === 5 ? 'hidden' : 'visible';
+    el.steps.innerHTML = stepsHtml();
+  }
+
+  // 계정 상태는 설치 단계에 실제로 표시한 값에서만 나온다. 계정 화면의 확인 버튼은 값을 새로 만들지 않는다.
+  function acctValue(key) {
+    if (key === 'connection') return state.connected ? 'example' : (state.account.connection === 'none' ? 'none' : 'unknown');
+    if (key === 'subscription') return state.subscribed ? 'example' : 'unknown';
+    if (key === 'permission') return state.consent ? 'example' : 'unknown';
+    return state.chat === 'send' ? 'example' : 'unknown';
+  }
+
+  function renderAccount() {
+    var rows = [
+      ['connection', 'aConn', 'aConnCheck'],
+      ['subscription', 'aSub', 'aSubCheck'],
+      ['permission', 'aPerm', 'aPermCheck'],
+      ['response', 'aResp', 'aRespCheck']
+    ];
+    el.acct.innerHTML = rows.map(function (row) {
+      var key = row[0];
+      var value = acctValue(key);
+      var chip = value === 'example' ? '<span class="chip example">' + t('aExampleState') + '</span>'
+        : value === 'none' ? '<span class="chip bad">' + t('aNone') + '</span>'
+        : '<span class="chip unknown">' + t('aUnknown') + '</span>';
+      var label = key === 'connection' && value === 'none' ? t('aReconnect') : t(row[2]);
+      var extra = key === 'connection' ? '<button type="button" class="btn small danger" data-dc="1" id="acct-disconnect">' + t('aDisconnect') + '</button>' : '';
+      return '<li><span class="name">' + t(row[1]) + '</span>' + chip +
+        '<span class="acts"><button type="button" class="btn small" data-acct="' + key + '" id="acct-' + key + '">' + label + '</button>' + extra + '</span></li>';
+    }).join('');
+  }
+
+  function renderDialog() {
+    if (!state.dlgKind) return;
+    var disconnect = state.dlgKind === 'disconnect';
+    el.dlgTitle.textContent = t(disconnect ? 'dlgDcTitle' : 'dlgResetTitle');
+    el.dlgEx.textContent = t('dlgEx');
+    el.dlgText.textContent = t(disconnect ? 'dlgDcText' : 'dlgResetText');
+    el.dlgCheckText.textContent = t('dlgCheck');
+    document.getElementById('dlg-check-wrap').hidden = !disconnect;
+    el.dlgCancel.textContent = t('dlgCancel');
+    el.dlgOk.textContent = t(disconnect ? 'dlgDcOk' : 'dlgResetOk');
+    el.dlgErr.textContent = state.dlgError ? t(state.dlgError) : '';
+    renderLangButtons();
+  }
+
+  function renderAll() {
+    renderStatic();
+    renderStep();
+    renderAccount();
+    renderDialog();
+  }
+
+  function switchTab(name) {
+    view.tab = name;
+    el.tabs.forEach(function (tab, i) {
+      var active = (i === 0 ? 'install' : 'account') === name;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.tabIndex = active ? 0 : -1;
+      el.panels[i].hidden = !active;
+    });
+    if (name === 'account') renderAccount();
+    else renderStep();
+  }
+
+  function go(step) {
+    if (step < 1 || step > 5 || !reachable(step)) return;
+    view.step = step;
+    copyTicket += 1;
+    renderStep();
+    focusTitle();
+  }
+
+  function focusTitle() {
+    try { el.title.focus({ preventScroll: true }); } catch (e) { el.title.focus(); }
+    var headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
+    var top = el.title.getBoundingClientRect().top;
+    var limit = window.innerHeight - 24;
+    var bottom = el.title.getBoundingClientRect().bottom;
+    if (top < headerBottom + 8) window.scrollBy(0, top - headerBottom - 8);
+    else if (bottom > limit) window.scrollBy(0, Math.min(top - headerBottom - 8, bottom - limit));
+  }
+
+  // 재렌더 뒤 같은 id 컨트롤로 포커스를 돌려준다.
+  function keepFocus(render) {
+    var id = document.activeElement && document.activeElement.id;
+    render();
+    if (!id) return;
+    var node = document.getElementById(id);
+    if (node && !node.disabled && typeof node.focus === 'function') node.focus();
+  }
+
+  // 언어 전환은 표시만 다시 한다. 점검, 동의, 전송, 초기화는 건드리지 않는다.
+  function setLang(lang) {
+    if (!I18N[lang] || lang === LANG) return;
+    var focusId = document.activeElement && document.activeElement.id ? '#' + document.activeElement.id : null;
+    copyTicket += 1;
+    LANG = lang;
+    renderAll();
+    if (focusId) {
+      var target = document.querySelector(focusId);
+      if (target && !target.disabled) target.focus();
+    }
+    setLive(lang === 'ko' ? 'liveLangKo' : 'liveLangEn');
+  }
+
+  function runCheck() {
+    resetFrom(1);
+    state.checkResult = state.checkCase;
+    renderAll();
+    if (state.checkResult === 'ok') setLive('liveCheckOk');
+    else setLive('liveCheckBad', { name: t(CASES[state.checkResult].label) });
+  }
+
+  function copyQuestion() {
+    var ticket = ++copyTicket;
+    function valid() { return ticket === copyTicket && view.step === 5; }
+    function note(key) {
+      var node = q('copy-note');
+      if (node) node.textContent = t(key);
+    }
+    function done() {
+      if (!valid()) return;
+      state.copyNote = 'ok';
+      note('s5copyOk');
+      setLive('s5copyOk');
+    }
+    function fallback() {
+      if (!valid()) return;
+      state.copyNote = 'fail';
+      note('s5copyFail');
+      setLive('s5copyFail');
+      try {
+        var node = q('q-text');
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) { /* 선택이 안 되면 안내만 남긴다 */ }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t('s5question')).then(done, fallback);
+        return;
+      }
+    } catch (e) { /* 아래로 */ }
+    fallback();
+  }
+
+  function openDialog(kind) {
+    if (liveMsg.key === 'dlgErr') clearLive();
+    state.dlgKind = kind;
+    state.dlgError = null;
+    q('dlg-check').checked = false;
+    q('dlg-check-wrap').hidden = kind !== 'disconnect';
+    renderDialog();
+    if (el.dlg.showModal) el.dlg.showModal(); else el.dlg.setAttribute('open', '');
+  }
+
+  function closeDialog() {
+    if (el.dlg.close) el.dlg.close(); else el.dlg.removeAttribute('open');
+    state.dlgKind = null;
+    state.dlgError = null;
+    if (liveMsg.key === 'dlgErr') clearLive();
+  }
+
+  function confirmDialog() {
+    if (state.dlgKind === 'disconnect' && !q('dlg-check').checked) {
+      state.dlgError = 'dlgErr';
+      el.dlgErr.textContent = t('dlgErr');
+      setLive('dlgErr');
+      return;
+    }
+    if (state.dlgKind === 'disconnect') {
+      // 연결부터 뒤 단계(등록 확인 포함)를 모두 무효화하고 5단계로 돌아가지 못하게 한다.
+      state.connected = false;
+      state.consent = false;
+      state.subMode = 'new';
+      state.subscribed = false;
+      state.guidance = 'readonly';
+      state.reg = { backup: false, only: false, auto: false, previewed: false };
+      state.chat = null;
+      state.copyNote = null;
+      state.account = { connection: 'none', subscription: 'unknown', permission: 'unknown', response: 'unknown' };
+      if (view.step > 1) view.step = 1;
+      closeDialog();
+      renderAll();
+      var back = q('acct-disconnect');
+      if (back && view.tab === 'account') back.focus();
+      setLive('liveDcDone');
+    } else {
+      state = base();
+      view.step = 1;
+      closeDialog();
+      renderAll();
+      var again = q('btn-reset');
+      if (again && view.tab === 'account') again.focus();
+      setLive('liveResetDone');
+    }
+  }
+
+  function stepFour() {
+    if (!(state.reg.backup && state.reg.only && state.reg.auto)) {
+      state.reg.previewed = false;
+      state.chat = null;
+      state.copyNote = null;
+      state.account.response = 'unknown';
+    }
+    renderStep();
+    renderAccount();
+  }
+
+  function onClick(event) {
+    var t = event.target.closest('button');
+    if (!t) return;
+    if (t.dataset.lang) return setLang(t.dataset.lang);
+    if (t.id === 'tab-install') return switchTab('install');
+    if (t.id === 'tab-account') return switchTab('account');
+    if (t.id === 'btn-prev') return go(view.step - 1);
+    if (t.id === 'btn-next') return go(view.step + 1);
+    if (t.classList.contains('step')) return go(Number(t.dataset.step));
+    if (t.id === 'btn-check') return runCheck();
+    if (t.id === 'btn-copy') return copyQuestion();
+    if (t.dataset.chat) {
+      keepFocus(function () {
+        resetFrom(4);
+        state.chat = t.dataset.chat;
+        state.account.response = t.dataset.chat === 'send' ? 'example' : 'unknown';
+        renderStep();
+        renderAccount();
+      });
+      return;
+    }
+    if (t.id === 'btn-preview') {
+      if (!(state.reg.backup && state.reg.only && state.reg.auto)) return;
+      state.reg.previewed = true;
+      keepFocus(function () {
+        renderStep();
+        renderAccount();
+      });
+      return;
+    }
+    if (t.dataset.acct) {
+      keepFocus(function () {
+        // 다시 연결은 연결 표시만 되살린다. 동의와 권한, 구독은 설치 단계에서 직접 표시한 것만 따른다.
+        if (t.dataset.acct === 'connection' && acctValue('connection') === 'none') {
+          state.connected = true;
+          state.account.connection = 'unknown';
+          resetFrom(2);
+          renderAll();
+        } else renderAccount();
+      });
+      if (acctValue(t.dataset.acct) === 'example') setLive('liveMarked');
+      return;
+    }
+    if (t.dataset.dc) return openDialog('disconnect');
+    if (t.id === 'btn-refresh') {
+      keepFocus(renderAccount);
+      if (['connection', 'subscription', 'permission', 'response'].every(function (k) { return acctValue(k) === 'example'; })) setLive('liveAllMarked');
+      return;
+    }
+    if (t.id === 'btn-reset') return openDialog('reset');
+    if (t.id === 'dlg-cancel') return closeDialog();
+    if (t.id === 'dlg-ok') return confirmDialog();
+  }
+
+  function setConnected(on) {
+    state.connected = on;
+    if (on) state.account.connection = 'unknown';
+  }
+
+  function onChange(event) {
+    var t = event.target;
+    if (t.id === 'check-case') {
+      resetFrom(1);
+      state.checkCase = t.value;
+      state.checkResult = null;
+      return keepFocus(renderAll);
+    }
+    if (t.id === 'b2-connected') { setConnected(t.checked); resetFrom(2); return keepFocus(renderAll); }
+    if (t.id === 'b2-consent') { state.consent = t.checked; resetFrom(2); return keepFocus(renderAll); }
+    if (t.id === 'b2-sub') { state.subMode = t.value; state.subscribed = false; resetFrom(2); return keepFocus(renderAll); }
+    if (t.id === 'b2-subscribed') { state.subscribed = t.checked; resetFrom(3); return keepFocus(renderAll); }
+    if (t.name === 'g') { state.guidance = t.value; resetFrom(3); return keepFocus(renderAll); }
+    if (t.id === 'dlg-check' && t.checked && state.dlgError) {
+      state.dlgError = null;
+      el.dlgErr.textContent = '';
+      clearLive();
+      return;
+    }
+    if (t.id === 'r-backup' || t.id === 'r-only' || t.id === 'r-auto') {
+      if (t.id === 'r-backup') state.reg.backup = t.checked;
+      if (t.id === 'r-only') state.reg.only = t.checked;
+      if (t.id === 'r-auto') state.reg.auto = t.checked;
+      return keepFocus(stepFour);
+    }
+  }
+
+  function onKey(event) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    var active = document.activeElement;
+    if (!active || !active.classList || !active.classList.contains('tab')) return;
+    event.preventDefault();
+    switchTab(view.tab === 'install' ? 'account' : 'install');
+    el.tabs.forEach(function (tab) { if (tab.getAttribute('aria-selected') === 'true') tab.focus(); });
+  }
+
+  document.addEventListener('toggle', function (event) {
+    if (event.target && event.target.tagName === 'DETAILS') state.detailsOpen = event.target.open;
+  }, true);
+  document.addEventListener('click', onClick);
+  document.addEventListener('change', onChange);
+  document.addEventListener('keydown', onKey);
+  el.dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeDialog(); });
+  window.addEventListener('hashchange', function () { switchTab(location.hash === '#account' ? 'account' : 'install'); });
+
+  switchTab(location.hash === '#account' ? 'account' : 'install');
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "title": "Sample Official Source Verification",
+  "channel": "default",
+  "instructions": "Verify only against official artist sites or ticketing pages. Separate unverified items clearly.",
+  "tasks": [
+    {
+      "title": "Sample Task 1",
+      "prompt": "Check the official announcement and its deadline.",
+      "skill_names": ["research-skill"],
+      "context_refs": []
+    }
+  ]
+}

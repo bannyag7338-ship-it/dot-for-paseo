@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+build/
+*.egg-info/
+bridge.toml
+chat.toml
+*.sqlite
+*.sqlite3
+*.db
+data/
